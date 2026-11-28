@@ -236,7 +236,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                KIRIN_DESKTOP_LAUNCHER_PATH: " /opt/T3 Code/t3code ",
+                KIRIN_DESKTOP_LAUNCHER_PATH: " /opt/Kirin/t3code ",
               }),
             ),
           ),
@@ -244,7 +244,7 @@ describe("DesktopPreReadyPlatform", () => {
         const entry = writeFileSyncMock.mock.calls.find(
           ([path]) => path === "/xdg/applications/com.waswuz.Kirin.desktop",
         )?.[1];
-        assert.include(entry, 'Exec="/opt/T3 Code/t3code" %U');
+        assert.include(entry, 'Exec="/opt/Kirin/t3code" %U');
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });

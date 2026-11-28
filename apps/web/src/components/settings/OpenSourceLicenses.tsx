@@ -32,7 +32,7 @@ class LicenseManifestLoadError extends Schema.TaggedError<LicenseManifestLoadErr
 
 // Legal identity notice. Kept verbatim and untranslated, like the license texts it sits with.
 const PROJECT_NOTICE =
-  "Kirin is an unofficial fork based on the T3 Code source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The T3 Code name, logo and icons are trademarks of T3 Tools, Inc. The source code is used under the MIT License.";
+  "Kirin is an unofficial fork based on the Kirin source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The Kirin name, logo and icons are trademarks of T3 Tools, Inc. The source code is used under the MIT License.";
 
 // Not keepAlive: a failed load must not stick for the session, so each visit to the page loads
 // the manifest again (a static asset the HTTP cache serves).
