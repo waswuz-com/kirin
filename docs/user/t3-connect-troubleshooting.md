@@ -26,7 +26,7 @@ T3 Connect could not reach the host's tunnel (host is asleep/offline, T3 Code is
 
 ## The tunnel works, but T3 Code does not answer
 
-The tunnel is up, but T3 Code didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `T3CODE_HOST` bound only a non-loopback IP).
+The tunnel is up, but T3 Code didn't respond on `127.0.0.1` (crashed, starting up, port changed, or `KIRIN_HOST` bound only a non-loopback IP).
 
 Restart T3 Code on the host (`t3 service restart` for a background service) and run `t3 connect status`.
 
@@ -82,4 +82,4 @@ Open an issue on [GitHub](https://github.com/pingdotgg/t3code/issues) with:
 - **Copy diagnostics** from the environment's **Details**
 - Output of `t3 connect status` on the host
 - Trace ID (if shown)
-- `~/.t3/userdata/logs/relay-client.ndjson` (tunnel tokens are already stripped)
+- `~/.kirin/userdata/logs/relay-client.ndjson` (tunnel tokens are already stripped)

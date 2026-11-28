@@ -3,9 +3,9 @@
     "details": [
       {
         "appIDs": [
-          "ARK85ZXQ4Z.com.t3tools.t3code",
-          "ARK85ZXQ4Z.com.t3tools.t3code.preview",
-          "ARK85ZXQ4Z.com.t3tools.t3code.dev"
+          "ARK85ZXQ4Z.com.waswuz.kirin",
+          "ARK85ZXQ4Z.com.waswuz.kirin.preview",
+          "ARK85ZXQ4Z.com.waswuz.kirin.dev"
         ],
         "components": [{ "/": "/threads/*" }]
       }
