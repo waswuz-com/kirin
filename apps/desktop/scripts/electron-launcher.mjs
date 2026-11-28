@@ -13,7 +13,7 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "T3 Code (Dev)" : "Kirin (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "Kirin (Dev)" : "Kirin (Beta)";
 const APP_BUNDLE_ID = isDevelopment
   ? `com.waswuz.kirin.dev.${devBundleIdSuffix || "local"}`
   : "com.waswuz.kirin";
@@ -268,8 +268,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "T3 Code captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "T3 Code reads project files you open in the desktop app.",
+      "Kirin captures the active window when you use the snapshot shortcut.",
+    NSDocumentsFolderUsageDescription: "Kirin reads project files you open in the desktop app.",
   };
 }
 

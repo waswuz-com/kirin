@@ -81,8 +81,8 @@ describe("diagnoseLaunchFailure", () => {
         ldd: "",
       });
       expect(error).toBeInstanceOf(PreviewBrowserHost.PreviewBrowserRootError);
-      expect(error?.message).toContain("T3 server is running as root");
-      expect(error?.message).toContain("T3 server's environment and restart the server");
+      expect(error?.message).toContain("Kirin server is running as root");
+      expect(error?.message).toContain("Kirin server's environment and restart the server");
       expect(error?.message).toContain("KIRIN_SERVER_BROWSER_SANDBOX=0 t3 serve");
       expect(error?.message).toContain("Environment=KIRIN_SERVER_BROWSER_SANDBOX=0");
       expect(error?.message).toContain("this disables Chrome's sandbox");
