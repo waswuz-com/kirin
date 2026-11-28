@@ -30,6 +30,11 @@ class LicenseManifestLoadError extends Schema.TaggedError<LicenseManifestLoadErr
   { message: Schema.String },
 ) {}
 
+// Legal identity notice. Kept verbatim and untranslated, like the license texts it sits with.
+// oxlint-disable-next-line t3code/no-untranslated-copy -- legal notice must stay exact
+const PROJECT_NOTICE =
+  "Kirin is an unofficial fork based on the T3 Code source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The T3 Code name, logo and icons are trademarks of T3 Tools, Inc. The source code is used under the MIT License.";
+
 // Not keepAlive: a failed load must not stick for the session, so each visit to the page loads
 // the manifest again (a static asset the HTTP cache serves).
 const licenseManifestAtom = Atom.make(
@@ -285,6 +290,9 @@ export function OpenSourceLicensesPanel() {
           ) : null
         }
       >
+        <div className="px-3 pb-4 text-pretty text-xs leading-normal text-muted-foreground/80">
+          <p>{PROJECT_NOTICE}</p>
+        </div>
         {manifest ? (
           <div className="text-base sm:text-sm">
             {filteredEntries.length > 0 ? (
