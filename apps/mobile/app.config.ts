@@ -77,6 +77,7 @@ const RELEASE_ASSETS = {
   androidNotificationColor: "#FFFFFF",
 } as const;
 
+// TODO(#6): relay/Clerk belum diputuskan; relyingParty masih menunjuk infra T3.
 const VARIANT_CONFIG = {
   development: {
     appName: "Kirin Dev",
