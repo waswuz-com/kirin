@@ -106,8 +106,8 @@ If a working CLI times out during T3 Code's readiness check, increase its probe 
 KIRIN_CODEX_PROBE_TIMEOUT_MS=60000 KIRIN_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve
 ```
 
-| Provider     | Environment variable                   |
-| ------------ | -------------------------------------- |
+| Provider     | Environment variable                  |
+| ------------ | ------------------------------------- |
 | Codex        | `KIRIN_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `KIRIN_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Cursor       | `KIRIN_CURSOR_PROBE_TIMEOUT_MS`       |

@@ -170,11 +170,8 @@ describe("DesktopPreReadyPlatform", () => {
         assert.equal(identity.desktopName, "com.waswuz.Kirin.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
         assert.include(identity.desktopEntry ?? "", "Name=Kirin (Beta)");
-        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/t3code;");
-        assert.include(
-          identity.desktopEntry ?? "",
-          "Icon=/xdg/icons/com.waswuz.Kirin.desktop.png",
-        );
+        assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/kirin;");
+        assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/com.waswuz.Kirin.desktop.png");
         assert.equal(
           copyFileSyncMock.mock.calls.length,
           0,

@@ -32,7 +32,9 @@ describe("resolveTriageCommand", () => {
       resolveTriageCommand(desktopWith(async () => notOnPath("/Users/O'Neil/.kirin/bin/t3"))),
     ).resolves.toBe(`'/Users/O'"'"'Neil/.kirin/bin/t3' triage`);
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("C:\\Users\\Me\\.kirin\\bin\\t3.cmd"))),
+      resolveTriageCommand(
+        desktopWith(async () => notOnPath("C:\\Users\\Me\\.kirin\\bin\\t3.cmd")),
+      ),
     ).resolves.toBe("C:\\Users\\Me\\.kirin\\bin\\t3.cmd triage");
     await expect(
       resolveTriageCommand(
