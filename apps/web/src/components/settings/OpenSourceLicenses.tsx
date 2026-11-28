@@ -31,7 +31,6 @@ class LicenseManifestLoadError extends Schema.TaggedError<LicenseManifestLoadErr
 ) {}
 
 // Legal identity notice. Kept verbatim and untranslated, like the license texts it sits with.
-// oxlint-disable-next-line t3code/no-untranslated-copy -- legal notice must stay exact
 const PROJECT_NOTICE =
   "Kirin is an unofficial fork based on the T3 Code source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. The T3 Code name, logo and icons are trademarks of T3 Tools, Inc. The source code is used under the MIT License.";
 

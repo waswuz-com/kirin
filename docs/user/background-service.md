@@ -6,15 +6,15 @@ Run T3 Code as a background user service on Linux, macOS, or Windows so your hos
 
 Install the `t3` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
-| Task                                    | Command                                                   |
-| --------------------------------------- | --------------------------------------------------------- |
-| Set up access from other devices        | `t3 up`                                                   |
-| Check how other devices reach it        | `t3 status`                                               |
-| Install and start (or repair)           | `t3 service install`                                      |
-| Check status and log path               | `t3 service status`                                       |
-| Update to a newer release               | `t3 update`                                               |
-| Restart                                 | `t3 service restart`                                      |
-| Stop and remove from startup            | `t3 service uninstall`                                    |
+| Task                                    | Command                                                      |
+| --------------------------------------- | ------------------------------------------------------------ |
+| Set up access from other devices        | `t3 up`                                                      |
+| Check how other devices reach it        | `t3 status`                                                  |
+| Install and start (or repair)           | `t3 service install`                                         |
+| Check status and log path               | `t3 service status`                                          |
+| Update to a newer release               | `t3 update`                                                  |
+| Restart                                 | `t3 service restart`                                         |
+| Stop and remove from startup            | `t3 service uninstall`                                       |
 | Remove service, launcher, and downloads | `t3 uninstall` (keeps `~/.kirin/userdata` and `service.env`) |
 
 - Pairing codes are never written to logs; run `t3 pair` or `t3 up` on the host to connect a device.
