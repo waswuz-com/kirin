@@ -13,11 +13,11 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "T3 Code (Dev)" : "T3 Code (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "T3 Code (Dev)" : "Kirin (Beta)";
 const APP_BUNDLE_ID = isDevelopment
-  ? `com.t3tools.t3code.dev.${devBundleIdSuffix || "local"}`
-  : "com.t3tools.t3code";
-const APP_PROTOCOL_SCHEMES = isDevelopment ? ["t3code-dev"] : ["t3code"];
+  ? `com.waswuz.kirin.dev.${devBundleIdSuffix || "local"}`
+  : "com.waswuz.kirin";
+const APP_PROTOCOL_SCHEMES = isDevelopment ? ["kirin-dev"] : ["kirin"];
 const LAUNCHER_VERSION = 20;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
@@ -109,14 +109,14 @@ function shellSingleQuote(value) {
 export function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
-    ["T3CODE_PORT", environment.T3CODE_PORT],
-    ["T3CODE_HOME", environment.T3CODE_HOME],
-    ["T3CODE_COMMIT_HASH", environment.T3CODE_COMMIT_HASH],
-    ["T3CODE_OTLP_TRACES_URL", environment.T3CODE_OTLP_TRACES_URL],
-    ["T3CODE_OTLP_EXPORT_INTERVAL_MS", environment.T3CODE_OTLP_EXPORT_INTERVAL_MS],
-    ["T3CODE_OTLP_HEADERS", environment.T3CODE_OTLP_HEADERS],
-    ["T3CODE_OTLP_PROTOCOL", environment.T3CODE_OTLP_PROTOCOL],
-    ["T3CODE_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
+    ["KIRIN_PORT", environment.KIRIN_PORT],
+    ["KIRIN_HOME", environment.KIRIN_HOME],
+    ["KIRIN_COMMIT_HASH", environment.KIRIN_COMMIT_HASH],
+    ["KIRIN_OTLP_TRACES_URL", environment.KIRIN_OTLP_TRACES_URL],
+    ["KIRIN_OTLP_EXPORT_INTERVAL_MS", environment.KIRIN_OTLP_EXPORT_INTERVAL_MS],
+    ["KIRIN_OTLP_HEADERS", environment.KIRIN_OTLP_HEADERS],
+    ["KIRIN_OTLP_PROTOCOL", environment.KIRIN_OTLP_PROTOCOL],
+    ["KIRIN_DESKTOP_APP_USER_MODEL_ID", APP_BUNDLE_ID],
   ].filter((entry) => typeof entry[1] === "string" && entry[1].trim().length > 0);
   return [
     ...envEntries.map(
