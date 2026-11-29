@@ -5,124 +5,92 @@
 > see [NOTICE](./NOTICE), [TRADEMARK.md](./TRADEMARK.md) and the in-app
 > **Settings → About → Legal → Open source licenses** page.
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
-</p>
+<h1 align="center">Kirin</h1>
 
-<h1 align="center">T3 Code</h1>
+<p align="center">A control plane for coding agents, on your machine.</p>
 
-<p align="center">The open-source control plane for coding agents.</p>
+Kirin runs the coding agents you already have installed and gives them one
+interface. Start a thread at your desk, then approve the next step from your
+phone. One server serves every client, and each thread can work in its own git
+worktree.
 
-<p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
-</p>
+It drives Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
+Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent.
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+## Status
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
-
-It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+Early alpha, internal builds only. There are no public releases, app store
+listings, install scripts, or hosted service for Kirin yet. Build from source.
 
 ## What you get
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).
+- **Your own subscriptions.** Kirin does not resell tokens; it drives the agents
+  you are already signed in to.
+- **Every agent in one place.** Change models mid-thread.
+- **Desktop, web, and mobile.** One server, the same threads everywhere.
+- **Git built in.** Per-thread worktrees, diff review, commit and push.
+- **Local first.** Agents run on the machine that hosts the server.
 
-## Install
+## Build from source
 
-### Desktop app
-
-[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:
-
-| Platform       | Command                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
-| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
-| Arch Linux     | `yay -S t3code-bin`                                                  |
-| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
-| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
-
-### Command line
-
-This installs the `t3` command. Run `t3` to start the server and open the web app.
+Requirements: [Vite+](https://viteplus.dev/guide/) (`vp` installs the Node version
+pinned in `package.json`), plus the platform packages listed below.
 
 ```bash
-curl -fsSL https://t3.codes/install.sh | sh
+curl -fsSL https://vite.plus | bash
+vp i
 ```
 
-On Windows, in PowerShell:
+Verified on Linux (x86_64, Node 26.13.1 via `vp`, pnpm 12.14.0):
 
-```powershell
-irm https://t3.codes/install.ps1 | iex
+| Target                   | Command                                                 | Output                                |
+| ------------------------ | ------------------------------------------------------- | ------------------------------------- |
+| Server + bundled web app | `vp run --filter t3 build`                              | `apps/server/dist/bin.mjs`            |
+| Run the server           | `node apps/server/dist/bin.mjs`                         | serves web + API                      |
+| Web app only             | `vp run --filter @t3tools/web build`                    | `apps/web/dist`                       |
+| Desktop JS bundle        | `vp run build:desktop:bundle`                           | `apps/desktop/dist-electron/boot.cjs` |
+| Desktop app + installer  | `vp run build:desktop` then `vp run dist:desktop:linux` | requires the Linux packages below     |
+
+### Linux packages for the desktop build
+
+```bash
+sudo apt-get install -y build-essential libsecret-1-dev pkg-config imagemagick \
+  libgtk-3-0t64 libnss3 libasound2t64 libgbm1
 ```
 
-To try it once without an install, run `npx t3@latest`.
+Without `libsecret-1-dev` the desktop build stops at the browser-secret helper;
+the server, web, and desktop JS bundles still build.
 
-### Phone
+### Development
 
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
+```bash
+vp run dev          # server + web
+vp run dev:desktop  # Electron
+```
 
-### Sign in to an agent
-
-T3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
-
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
-
-## "Wait, what are you selling me?"
-
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
-
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork the source code and build the tool that you want, under your own name and branding.
+Agent working rules, ports, seeding, and per-package commands live in
+[AGENTS.md](./AGENTS.md) and [docs/operations/00_development.md](./docs/operations/00_development.md).
 
 ## Documentation
 
-- [Install and first run](./docs/user/install.md)
-- [Remote access from a phone or another machine](./docs/user/remote-access.md)
-- [Permission modes](./docs/user/permission-modes.md)
-- [Source control](./docs/user/source-control.md)
-- [Connect outside agents over MCP](./docs/user/outside-agents.md)
-- [FAQ](./docs/user/faq.md)
-
-[All docs](./docs/README.md) has the full list.
+Upstream documentation is kept under [`docs/`](./docs/README.md) because the code
+is still largely the same. Treat install, store, and hosting instructions there as
+**describing the upstream product, not Kirin** until they are rewritten.
 
 ## Contributing
 
-We have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.
+This fork is not taking upstream contributions. Follow [AGENTS.md](./AGENTS.md)
+for local development; the upstream review policy in
+[CONTRIBUTING.md](./CONTRIBUTING.md) applies only to the T3 Code project.
 
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.
-- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
-- Build from source with the [development runbook](./docs/operations/00_development.md#first-checkout). The [architecture overview](./docs/internals/01_architecture.md) explains how it works.
-- Get help in [Discord](https://discord.gg/jn4EGJjrvv).
+## License and attribution
 
-## License
+Source code: [MIT License](./LICENSE), copyright notice kept verbatim from the
+upstream project. Third-party components and assets keep their own licenses; the
+authoritative list ships in the app under **Settings → About → Legal → Open source
+licenses** and is generated from
+[`third-party-licenses.config.json`](./third-party-licenses.config.json).
 
-The source code in this repository is licensed under the [MIT License](./LICENSE).
-
-## Trademarks and forks
-
-The MIT license applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos, and application icons.
-
-If you fork, redistribute, or build on T3 Code's source code:
-
-- **Use your own branding.** Replace the T3 Code name, wordmark, logos, and application icons in any public fork, redistributed build, website, package, or app store listing.
-- **Be explicitly clear that your project is unofficial.** Do not use the T3 Code name, wordmark, logo, or branding in your own projects without making it unmistakably clear that your project is unofficial and not affiliated with or endorsed by T3 Tools, Inc.
-
-Using our name, wordmark, logo, or branding in a way that suggests official status or affiliation is trademark infringement and unlawful. **Any project indicating or implying that it is an official version of T3 Code when it is not will be pursued to the full extent of the law.**
-
-See [TRADEMARK.md](./TRADEMARK.md) for the full trademark and branding policy.
+Kirin's own branding replaces the upstream name, wordmark, logos and icons as that
+work lands. Attribution and trademark terms: [NOTICE](./NOTICE) and
+[TRADEMARK.md](./TRADEMARK.md).
